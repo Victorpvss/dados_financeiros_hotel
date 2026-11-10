@@ -10,6 +10,7 @@ dados_financeiros.duckdb
 venv/
 .vscode/
 .codex/
+fonte_dados/
 # Python
 __pycache__/
 *.py[cod]
