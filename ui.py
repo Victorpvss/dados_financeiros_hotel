@@ -698,6 +698,17 @@ def main() -> None:
     st.sidebar.divider()
     st.sidebar.caption(f"Banco local · {CAMINHO_BANCO.name}")
 
+    st.sidebar.divider()
+    if st.sidebar.button("Atualizar dados do banco", help="Reexecuta ingestão, transformação e materialização dos marts a partir dos CSVs em raw/."):
+        try:
+            with st.spinner("Atualizando dados... Isso pode levar alguns instantes."):
+                executar_ingestao()
+                executar_transformacao()
+                executar_marts()
+            st.sidebar.success("Dados atualizados com sucesso.")
+        except Exception as erro:
+            st.sidebar.error(f"Falha ao atualizar dados: {erro}")
+
     try:
         if tela == "Visão geral":
             exibir_dashboard()
